@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/css/style.css"><title>ShopSphere – Shop</title></head><body>
+<header id="nav"></header>
+<main class="container">
+  <h1>Shop Products</h1>
+  <div class="filters">
+    <div><label for="q">Search</label><input id="q" placeholder="Search products…"></div>
+    <div><label for="category">Category</label><select id="category"></select></div>
+    <div><label for="minPrice">Min price</label><input id="minPrice" type="number" min="0" placeholder="0"></div>
+    <div><label for="maxPrice">Max price</label><input id="maxPrice" type="number" min="0" placeholder="Any"></div>
+    <div><label for="sort">Sort by</label><select id="sort"><option value="newest">Newest</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="name">Name</option></select></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div class="pager"><button class="btn sec" id="prev">← Prev</button><span id="pageInfo" class="muted"></span><button class="btn sec" id="next">Next →</button></div>
+</main>
+<footer>© ShopSphere – Devixo Solutions Internship Project</footer>
+<script src="/js/api.js"></script><script src="/js/shop.js"></script></body></html>

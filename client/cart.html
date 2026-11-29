@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/css/style.css"><title>ShopSphere – Cart</title></head><body>
+<header id="nav"></header>
+<main class="container"><h1>Your Cart</h1>
+<div class="layout"><div class="card" id="cartBox"></div>
+<div class="card" id="checkoutCard"><h2>Checkout (Mock Payment)</h2>
+<p class="muted" style="font-size:.85rem">Demo only. Use any 16-digit number. A number ending in 0000 simulates a declined card. Card data is never stored.</p>
+<form id="checkoutForm">
+<label for="name">Full name</label><input id="name" name="name" required>
+<label for="address">Shipping address</label><input id="address" name="address" required minlength="5">
+<label for="phone">Phone</label><input id="phone" name="phone">
+<label for="number">Card number</label><input id="number" name="number" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+<div class="row2"><div><label for="expiry">Expiry (MM/YY)</label><input id="expiry" name="expiry" placeholder="12/29" required></div><div><label for="cvc">CVC</label><input id="cvc" name="cvc" inputmode="numeric" required></div></div>
+<div id="error" class="error"></div>
+<button class="btn" style="width:100%;margin-top:16px">Pay &amp; Place Order</button>
+</form></div></div></main>
+<script src="/js/api.js"></script><script src="/js/cart.js"></script></body></html>

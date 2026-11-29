@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/css/style.css"><title>ShopSphere – Create Account</title></head><body>
+<header id="nav"></header>
+<main class="container"><div class="card auth-box"><h1>Create Account</h1>
+<form id="authForm" data-mode="register" novalidate>
+<label for="name">Full name</label><input id="name" name="name" required minlength="2" maxlength="50">
+<label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
+<label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="new-password">
+<label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" required autocomplete="new-password">
+<div id="error" class="error"></div>
+<button class="btn" style="width:100%;margin-top:16px">Register</button>
+</form><p class="muted" style="text-align:center">Already registered? <a href="/login.html">Login</a></p></div></main>
+<script src="/js/api.js"></script><script src="/js/auth.js"></script></body></html>

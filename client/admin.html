@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/css/style.css"><title>ShopSphere – Admin</title></head><body>
+<header id="nav"></header>
+<main class="container"><h1>Admin Dashboard</h1>
+<div class="tabs"><button id="btn-dashboard" onclick="show('dashboard')">Dashboard</button><button id="btn-products" onclick="show('products')">Products</button><button id="btn-orders" onclick="show('orders')">Orders</button><button id="btn-users" onclick="show('users')">Users</button></div>
+
+<section id="tab-dashboard"><div id="stats" class="stats"></div>
+<div class="card" style="margin-bottom:16px"><h2>Orders by status</h2><div id="byStatus"></div></div>
+<div class="two"><div class="card table-wrap"><h2>Recent activity</h2><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+<div class="card table-wrap"><h2>Low stock alerts</h2><table><thead><tr><th>Product</th><th>Stock</th></tr></thead><tbody id="low"></tbody></table></div></div></section>
+
+<section id="tab-products" style="display:none"><div class="toolbar"><input id="pq" placeholder="Search products…"><button class="btn" onclick="openForm()">+ Add Product</button><button class="btn sec" onclick="exportCSV('products')">Export CSV</button></div>
+<div class="card table-wrap"><table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="ptable"></tbody></table></div>
+<div class="pager"><button class="btn sec" id="pPrev">← Prev</button><span id="pInfo" class="muted"></span><button class="btn sec" id="pNext">Next →</button></div></section>
+
+<section id="tab-orders" style="display:none"><div class="toolbar"><select id="ostatus"><option value="">All statuses</option><option>Paid</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select><button class="btn sec" onclick="exportCSV('orders')">Export CSV</button></div>
+<div class="card table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th></tr></thead><tbody id="otable"></tbody></table></div></section>
+
+<section id="tab-users" style="display:none"><div class="card table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody id="utable"></tbody></table></div></section>
+
+<dialog id="pdlg"><h2 id="dlgTitle">Add Product</h2>
+<form id="pform"><input type="hidden" name="id">
+<label>Name</label><input name="name" required maxlength="100">
+<div class="row2"><div><label>Category</label><input name="category" required maxlength="40"></div><div><label>Image URL (optional)</label><input name="image" type="url" placeholder="https://…"></div></div>
+<div class="row2"><div><label>Price</label><input name="price" type="number" step="0.01" min="0" required></div><div><label>Stock</label><input name="stock" type="number" min="0" step="1" required></div></div>
+<label>Description</label><textarea name="description" rows="3" maxlength="1000"></textarea>
+<div id="pError" class="error"></div>
+<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" class="btn sec" onclick="document.getElementById('pdlg').close()">Cancel</button><button class="btn">Save</button></div>
+</form></dialog></main>
+<script src="/js/api.js"></script><script src="/js/admin.js"></script></body></html>
